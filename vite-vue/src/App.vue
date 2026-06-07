@@ -2,9 +2,9 @@
 import { computed, onMounted, ref } from 'vue'
 import vueLogo from './assets/vue.svg'
 
-const SSO_ORIGIN = 'http://localhost:8080'
+const SSO_ORIGIN = `${window.location.origin}/sso-api`
 const CLIENT_ID = 'vue'
-const REDIRECT_URI = 'http://localhost:5174/sso/callback'
+const REDIRECT_URI = `${window.location.origin}/sso/vue/sso/callback`
 const TOKEN_KEY = 'vue_sso_access_token'
 
 type User = {
@@ -34,7 +34,7 @@ function createState() {
 
 function startLogin() {
   const state = createState()
-  const url = new URL('/authorize', SSO_ORIGIN)
+  const url = new URL(`${SSO_ORIGIN}/authorize`)
   url.searchParams.set('client_id', CLIENT_ID)
   url.searchParams.set('redirect_uri', REDIRECT_URI)
   url.searchParams.set('state', state)
@@ -89,7 +89,7 @@ async function bootstrap() {
       const payload = await exchangeCode(code)
       localStorage.setItem(TOKEN_KEY, payload.access_token)
       sessionStorage.removeItem('vue_sso_state')
-      window.history.replaceState({}, document.title, '/')
+      window.history.replaceState({}, document.title, import.meta.env.BASE_URL)
       user.value = payload.user
       status.value = 'authenticated'
       return

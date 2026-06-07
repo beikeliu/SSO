@@ -200,7 +200,7 @@
         </div>
         <div class="actions">
           <a class="button" href="https://github.com/beikeliu/SSO" target="_blank">GitHub 仓库</a>
-          <a class="button secondary" href="./SSO_SYSTEM_DESIGN.md">查看设计说明</a>
+          <a class="button secondary" href="https://github.com/beikeliu/SSO" target="_blank">查看说明</a>
         </div>
       </header>
 
@@ -212,7 +212,7 @@
             <p class="muted">负责登录认证、中心会话、授权码、token 签发和统一退出。</p>
           </div>
           <div class="actions">
-            <a class="button" href="http://localhost:8080/health" target="_blank">健康检查</a>
+            <a class="button" href="/sso-api/health" target="_blank">健康检查</a>
           </div>
         </article>
 
@@ -220,10 +220,10 @@
           <div>
             <span class="tag">Client A</span>
             <h2>React 业务系统</h2>
-            <p class="muted">客户端标识为 react，回调地址为 localhost:5173/sso/callback。</p>
+            <p class="muted">客户端标识为 react，回调地址为 kekezs.cn/sso/react/sso/callback。</p>
           </div>
           <div class="actions">
-            <a class="button" href="http://localhost:5173" target="_blank">进入 React</a>
+            <a class="button" href="/sso/react/" target="_blank">进入 React</a>
           </div>
         </article>
 
@@ -231,31 +231,30 @@
           <div>
             <span class="tag">Client B</span>
             <h2>Vue 业务系统</h2>
-            <p class="muted">客户端标识为 vue，回调地址为 localhost:5174/sso/callback。</p>
+            <p class="muted">客户端标识为 vue，回调地址为 kekezs.cn/sso/vue/sso/callback。</p>
           </div>
           <div class="actions">
-            <a class="button" href="http://localhost:5174" target="_blank">进入 Vue</a>
+            <a class="button" href="/sso/vue/" target="_blank">进入 Vue</a>
           </div>
         </article>
       </section>
 
       <section class="panel section">
-        <h2>启动命令</h2>
-        <p class="muted">分别打开三个终端，在项目根目录下执行：</p>
+        <h2>线上访问地址</h2>
+        <p class="muted">演示已经部署到 kekezs.cn，同域下完成授权跳转与 token 交换：</p>
         <div class="commands">
-          <pre><code>cd sso-server
-npm run dev</code></pre>
-          <pre><code>cd vite-react
-npm run dev</code></pre>
-          <pre><code>cd vite-vue
-npm run dev</code></pre>
+          <pre><code>SSO 中心
+/sso-api/authorize</code></pre>
+          <pre><code>React 业务系统
+/sso/react/</code></pre>
+          <pre><code>Vue 业务系统
+/sso/vue/</code></pre>
         </div>
       </section>
 
       <section class="panel section">
         <h2>推荐演示路径</h2>
         <ol>
-          <li>先启动三个服务，再打开本页面。</li>
           <li>点击“进入 React”，进入 React 业务系统。</li>
           <li>点击“前往 SSO 登录”，使用 <code>admin / admin123</code> 登录。</li>
           <li>回到本页面，点击“进入 Vue”，再点击“前往 SSO 登录”。</li>

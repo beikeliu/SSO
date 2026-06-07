@@ -3,20 +3,22 @@ const cors = require('cors')
 const crypto = require('crypto')
 const app = express()
 
-const PORT = 8080
+const PORT = Number(process.env.PORT || 8080)
+const BASE_PATH = process.env.BASE_PATH || ''
+const PUBLIC_ORIGIN = process.env.PUBLIC_ORIGIN || `http://localhost:${PORT}`
 const SSO_SESSION_COOKIE = 'sso_session'
 const CODE_TTL_MS = 2 * 60 * 1000
 const TOKEN_TTL_MS = 60 * 60 * 1000
 const clients = {
   react: {
     name: 'React 业务系统',
-    redirectUris: ['http://localhost:5173/sso/callback'],
-    home: 'http://localhost:5173',
+    redirectUris: [`${PUBLIC_ORIGIN}/sso/react/sso/callback`],
+    home: `${PUBLIC_ORIGIN}/sso/react/`,
   },
   vue: {
     name: 'Vue 业务系统',
-    redirectUris: ['http://localhost:5174/sso/callback'],
-    home: 'http://localhost:5174',
+    redirectUris: [`${PUBLIC_ORIGIN}/sso/vue/sso/callback`],
+    home: `${PUBLIC_ORIGIN}/sso/vue/`,
   },
 }
 const users = [
@@ -41,7 +43,7 @@ const sessions = new Map()
 const authCodes = new Map()
 const accessTokens = new Map()
 const allowedOrigins = new Set([
-  `http://localhost:${PORT}`,
+  PUBLIC_ORIGIN,
   ...Object.values(clients).map((client) => client.home),
 ])
 
@@ -244,7 +246,7 @@ function renderLoginPage({ client, clientId, redirectUri, state, error = '' }) {
         <h1>SSO 统一登录中心</h1>
         <p>登录后将授权访问 ${client.name}</p>
       </header>
-      <form method="post" action="/login">
+      <form method="post" action="${BASE_PATH}/login">
         ${error ? `<div class="error">${error}</div>` : ''}
         <input type="hidden" name="client_id" value="${clientId}" />
         <input type="hidden" name="redirect_uri" value="${redirectUri}" />
@@ -265,11 +267,11 @@ function renderLoginPage({ client, clientId, redirectUri, state, error = '' }) {
 </html>`
 }
 
-app.get('/health', (req, res) => {
+app.get(`${BASE_PATH}/health`, (req, res) => {
   res.json({ ok: true, service: 'sso-server' })
 })
 
-app.get('/authorize', (req, res) => {
+app.get(`${BASE_PATH}/authorize`, (req, res) => {
   const { client_id: clientId, redirect_uri: redirectUri, state } = req.query
   const client = getValidClient(clientId, redirectUri)
 
@@ -288,7 +290,7 @@ app.get('/authorize', (req, res) => {
   res.redirect(buildRedirect(redirectUri, { code, state }))
 })
 
-app.post('/login', (req, res) => {
+app.post(`${BASE_PATH}/login`, (req, res) => {
   const { username, password, client_id: clientId, redirect_uri: redirectUri, state } = req.body
   const client = getValidClient(clientId, redirectUri)
 
@@ -314,7 +316,7 @@ app.post('/login', (req, res) => {
   res.redirect(303, buildRedirect(redirectUri, { code, state }))
 })
 
-app.post('/api/token', (req, res) => {
+app.post(`${BASE_PATH}/api/token`, (req, res) => {
   const { code, client_id: clientId, redirect_uri: redirectUri } = req.body
   const record = authCodes.get(code)
 
@@ -344,7 +346,7 @@ app.post('/api/token', (req, res) => {
   })
 })
 
-app.get('/api/me', (req, res) => {
+app.get(`${BASE_PATH}/api/me`, (req, res) => {
   const authorization = req.headers.authorization || ''
   const token = authorization.startsWith('Bearer ') ? authorization.slice(7) : ''
   const record = accessTokens.get(token)
@@ -359,7 +361,7 @@ app.get('/api/me', (req, res) => {
   res.json({ user: publicUser(user), client_id: record.clientId })
 })
 
-app.post('/api/logout', (req, res) => {
+app.post(`${BASE_PATH}/api/logout`, (req, res) => {
   const authorization = req.headers.authorization || ''
   const token = authorization.startsWith('Bearer ') ? authorization.slice(7) : ''
   const tokenRecord = token ? accessTokens.get(token) : null
@@ -376,5 +378,5 @@ app.post('/api/logout', (req, res) => {
 })
 
 app.listen(PORT, () => {
-  console.log(`SSO 中心运行在 http://localhost:${PORT}`)
+  console.log(`SSO 中心运行在 http://127.0.0.1:${PORT}${BASE_PATH}`)
 })
