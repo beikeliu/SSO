@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SSO 统一登录系统演示入口</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: #172033;
+        background: #f5f7fb;
+        font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      }
+
+      main {
+        width: min(1120px, calc(100vw - 32px));
+        margin: 0 auto;
+        padding: 42px 0;
+      }
+
+      header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 28px;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: 34px;
+        line-height: 1.15;
+      }
+
+      h2 {
+        font-size: 22px;
+        line-height: 1.25;
+      }
+
+      h3 {
+        font-size: 17px;
+      }
+
+      .muted {
+        color: #64748b;
+      }
+
+      .eyebrow {
+        margin-bottom: 8px;
+        color: #2563eb;
+        font-size: 13px;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .panel {
+        border: 1px solid #dfe5ef;
+        border-radius: 8px;
+        background: #ffffff;
+        box-shadow: 0 12px 32px rgba(44, 57, 88, 0.07);
+      }
+
+      .card {
+        min-height: 212px;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .tag {
+        display: inline-flex;
+        width: fit-content;
+        border-radius: 999px;
+        background: #eef4ff;
+        color: #1d4ed8;
+        font-size: 12px;
+        font-weight: 800;
+        padding: 5px 9px;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      a.button {
+        min-height: 38px;
+        border-radius: 6px;
+        background: #2563eb;
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 14px;
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      a.button.secondary {
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #334155;
+      }
+
+      .section {
+        margin-top: 18px;
+        padding: 24px;
+      }
+
+      .commands {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      pre {
+        margin: 0;
+        overflow: auto;
+        border-radius: 8px;
+        background: #111827;
+        color: #e5e7eb;
+        padding: 16px;
+        line-height: 1.55;
+      }
+
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 13px;
+      }
+
+      ol {
+        margin: 16px 0 0;
+        padding-left: 22px;
+      }
+
+      li {
+        margin: 8px 0;
+      }
+
+      .flow {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .step {
+        border-radius: 8px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        padding: 14px;
+      }
+
+      .step strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      @media (max-width: 900px) {
+        header {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .grid,
+        .commands,
+        .flow {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow">SSO Demo</p>
+          <h1>统一登录系统演示入口</h1>
+          <p class="muted">一个认证中心，两个独立业务系统，演示单点登录、授权码换 token 和统一退出。</p>
+        </div>
+        <div class="actions">
+          <a class="button" href="https://github.com/beikeliu/SSO" target="_blank">GitHub 仓库</a>
+          <a class="button secondary" href="./SSO_SYSTEM_DESIGN.md">查看设计说明</a>
+        </div>
+      </header>
+
+      <section class="grid" aria-label="应用入口">
+        <article class="panel card">
+          <div>
+            <span class="tag">SSO Server</span>
+            <h2>统一登录中心</h2>
+            <p class="muted">负责登录认证、中心会话、授权码、token 签发和统一退出。</p>
+          </div>
+          <div class="actions">
+            <a class="button" href="http://localhost:8080/health" target="_blank">健康检查</a>
+          </div>
+        </article>
+
+        <article class="panel card">
+          <div>
+            <span class="tag">Client A</span>
+            <h2>React 业务系统</h2>
+            <p class="muted">客户端标识为 react，回调地址为 localhost:5173/sso/callback。</p>
+          </div>
+          <div class="actions">
+            <a class="button" href="http://localhost:5173" target="_blank">进入 React</a>
+          </div>
+        </article>
+
+        <article class="panel card">
+          <div>
+            <span class="tag">Client B</span>
+            <h2>Vue 业务系统</h2>
+            <p class="muted">客户端标识为 vue，回调地址为 localhost:5174/sso/callback。</p>
+          </div>
+          <div class="actions">
+            <a class="button" href="http://localhost:5174" target="_blank">进入 Vue</a>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel section">
+        <h2>启动命令</h2>
+        <p class="muted">分别打开三个终端，在项目根目录下执行：</p>
+        <div class="commands">
+          <pre><code>cd sso-server
+npm run dev</code></pre>
+          <pre><code>cd vite-react
+npm run dev</code></pre>
+          <pre><code>cd vite-vue
+npm run dev</code></pre>
+        </div>
+      </section>
+
+      <section class="panel section">
+        <h2>推荐演示路径</h2>
+        <ol>
+          <li>先启动三个服务，再打开本页面。</li>
+          <li>点击“进入 React”，进入 React 业务系统。</li>
+          <li>点击“前往 SSO 登录”，使用 <code>admin / admin123</code> 登录。</li>
+          <li>回到本页面，点击“进入 Vue”，再点击“前往 SSO 登录”。</li>
+          <li>Vue 应该不需要重新输入密码，直接完成 SSO 授权并进入系统。</li>
+          <li>在 Vue 点击退出，然后刷新 React，React 会发现登录态失效。</li>
+        </ol>
+      </section>
+
+      <section class="panel section">
+        <h2>核心流程</h2>
+        <div class="flow" aria-label="SSO 核心流程">
+          <div class="step">
+            <strong>1. 访问业务系统</strong>
+            <span class="muted">React 或 Vue 检查本地 token。</span>
+          </div>
+          <div class="step">
+            <strong>2. 跳转 SSO</strong>
+            <span class="muted">携带 client_id、redirect_uri、state。</span>
+          </div>
+          <div class="step">
+            <strong>3. 中心登录</strong>
+            <span class="muted">SSO 写入 HttpOnly 会话 cookie。</span>
+          </div>
+          <div class="step">
+            <strong>4. 授权码回调</strong>
+            <span class="muted">业务系统用 code 换 access_token。</span>
+          </div>
+          <div class="step">
+            <strong>5. 统一退出</strong>
+            <span class="muted">后端撤销同一 session 下所有 token。</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
